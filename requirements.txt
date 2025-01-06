@@ -1,0 +1,3 @@
+telebot
+python-dotenv
+systemd
