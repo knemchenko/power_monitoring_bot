@@ -31,6 +31,9 @@ The monitoring setup requires the following components:
 3. **Environment Variables**:
    - `TELEGRAM_BOT_TOKEN`: Your Telegram bot token.
    - `TELEGRAM_GROUP_ID`: The Telegram group ID for notifications.
+   - `MONITORING_HOST`: The IP address of the device to monitor (defaults to `192.168.1.200`).
+   - `ROUTER_IP`: The IP address of your router (defaults to `192.168.1.1`).
+   - `EXTERNAL_IP`: An external IP address to check for internet connectivity (defaults to `8.8.8.8`).
 
 ### Steps to Deploy
 
@@ -43,6 +46,9 @@ The monitoring setup requires the following components:
    ```env
    TELEGRAM_BOT_TOKEN=your_bot_token_here
    TELEGRAM_GROUP_ID=your_group_id_here
+   MONITORING_HOST=192.168.1.200
+   ROUTER_IP=192.168.1.1
+   EXTERNAL_IP=8.8.8.8
    ```
 4. Create a systemd service file:
    ```bash
@@ -91,6 +97,21 @@ The monitoring setup requires the following components:
   ```bash
   journalctl -u power_bot.service -f
   ```
+
+### Docker Deployment
+
+1. **Build the Docker image**:
+   ```bash
+   docker build -t power-monitoring-bot .
+   ```
+
+2. **Run the Docker container**:
+   ```bash
+   docker run -d --restart always \
+     --env-file .env \
+     --name power-monitoring-bot \
+     power-monitoring-bot
+   ```
 
 ## How It Works
 
