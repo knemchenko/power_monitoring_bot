@@ -1,3 +1,6 @@
-telebot
+pytelegrambotapi
+tinytuya
 python-dotenv
-systemd
+pandas
+matplotlib
+numpy
